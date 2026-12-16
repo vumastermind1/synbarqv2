@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Synbarq Perspectives</title>
+    <link>https://synbarq.ca/insights-fr.html</link>
+    <description>Notes pratiques sur l'infonuagique, la livraison, la sécurité et la conformité, par Synbarq.</description>
+    <language>fr-CA</language>
+    <atom:link href="https://synbarq.ca/feed-fr.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Ce qu'il faut réussir dans une zone de déploiement infonuagique avant la première charge de travail</title>
+      <link>https://synbarq.ca/insights-landing-zones-fr.html</link>
+      <guid isPermaLink="true">https://synbarq.ca/insights-landing-zones-fr.html</guid>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 -0500</pubDate>
+      <description>Les identités, la structure des comptes, les garde-fous et la journalisation coûtent peu au départ et cher à rattraper. Voici la séquence que nous recommandons.</description>
+    </item>
+    <item>
+      <title>Préparation SOC 2 : recueillez les preuves dès le premier jour, pas la semaine avant l'audit</title>
+      <link>https://synbarq.ca/insights-soc2-evidence-fr.html</link>
+      <guid isPermaLink="true">https://synbarq.ca/insights-soc2-evidence-fr.html</guid>
+      <pubDate>Tue, 24 Nov 2026 09:00:00 -0500</pubDate>
+      <description>La plupart des maux d'audit viennent de preuves jamais consignées. Quelques habitudes dans vos outils de suivi et votre CI facilitent grandement la préparation.</description>
+    </item>
+  </channel>
+</rss>

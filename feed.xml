@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Synbarq Insights</title>
+    <link>https://synbarq.ca/insights.html</link>
+    <description>Practical notes on cloud, delivery, security and compliance from Synbarq.</description>
+    <language>en-CA</language>
+    <atom:link href="https://synbarq.ca/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>What to get right in a cloud landing zone before your first workload</title>
+      <link>https://synbarq.ca/insights-landing-zones.html</link>
+      <guid isPermaLink="true">https://synbarq.ca/insights-landing-zones.html</guid>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 -0500</pubDate>
+      <description>Identity, account structure, guardrails and logging are cheap to set up at the start and expensive to retrofit. Here is the sequence we recommend.</description>
+    </item>
+    <item>
+      <title>SOC 2 readiness: collect evidence from day one, not the week before the audit</title>
+      <link>https://synbarq.ca/insights-soc2-evidence.html</link>
+      <guid isPermaLink="true">https://synbarq.ca/insights-soc2-evidence.html</guid>
+      <pubDate>Tue, 24 Nov 2026 09:00:00 -0500</pubDate>
+      <description>Most audit pain comes from evidence that was never captured. A few habits in your ticketing and CI systems make readiness far easier.</description>
+    </item>
+  </channel>
+</rss>

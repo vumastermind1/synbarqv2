@@ -1,0 +1,13 @@
+.git
+.github
+.mlai
+node_modules
+tests
+*.md
+.env
+.env.*
+!.env.example
+*.zip
+Dockerfile
+docker-compose.yml
+.dockerignore

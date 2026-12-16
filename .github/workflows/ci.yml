@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check internal links
+        run: python3 scripts/check_links.py
+
+      - name: Build image
+        run: docker build -t synbarq-site:ci .
+
+      - name: Smoke test container
+        run: |
+          docker run -d --name site -p 8080:8080 synbarq-site:ci
+          for page in / /services.php /about.php /team.php /contact.php /insights.php /privacy.php /terms.php /feed.xml /feed-fr.xml /index-fr.html /services-fr.html /privacy-fr.html /terms-fr.html /robots.txt /sitemap.xml; do
+            curl -fsS -o /dev/null -w "%{http_code} ${page}\n" "http://localhost:8080${page}" | grep -q "^200"
+          done
