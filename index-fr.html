@@ -4,29 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Synbarq - Conseil en infonuagique, DevOps, IA et sécurité | Canada</title>
-  <meta name="description" content="Synbarq est un cabinet-conseil canadien qui accompagne les entreprises en croissance : livraison de bout en bout, infonuagique, DevOps, développement logiciel, automatisation par IA, mégadonnées, migration, sécurité, conformité et dotation en talents TI.">
+  <meta name="description" content="Synbarq est un cabinet-conseil canadien bâti sur des ingénieurs séniors qui livrent des projets infonuagiques, d'IA, de sécurité et de bout en bout - et remettent l'architecture, l'automatisation et la documentation afin que votre équipe soit propriétaire du résultat.">
   <link rel="canonical" href="https://synbarq.ca/index-fr.html">
   <link rel="alternate" hreflang="en-CA" href="https://synbarq.ca/">
   <link rel="alternate" hreflang="fr-CA" href="https://synbarq.ca/index-fr.html">
   <link rel="alternate" hreflang="x-default" href="https://synbarq.ca/">
-  <link rel="icon" type="image/png" sizes="180x180" href="assets/favicon-180.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+  <link rel="alternate" type="application/rss+xml" title="Synbarq Perspectives (français)" href="feed-fr.xml">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/favicon-180.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Synbarq">
   <meta property="og:url" content="https://synbarq.ca/index-fr.html">
-  <meta property="og:title" content="Synbarq - Conseil en infonuagique, DevOps et IA | Canada">
-  <meta property="og:description" content="Cabinet-conseil canadien en infonuagique, DevOps, IA et sécurité pour les entreprises en croissance.">
+  <meta property="og:title" content="Synbarq - Vous êtes propriétaire du résultat.">
+  <meta property="og:description" content="Conseil en infonuagique, DevOps, IA et sécurité pour les entreprises en croissance. Séniors uniquement, indépendants des fournisseurs, canadiens.">
   <meta property="og:locale" content="fr_CA">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="https://synbarq.ca/assets/og-image.jpg">
-  <meta property="og:image:alt" content="Synbarq - Hardened at Hyperscale">
   <meta name="twitter:image" content="https://synbarq.ca/assets/og-image.jpg">
+  <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="public/stock/hero-data-center.jpg" fetchpriority="high">
   <link rel="stylesheet" href="css/home.css">
   <link rel="stylesheet" href="css/editorial.css">
 </head>
-<body class="inner-page">
+<body class="home-page">
   <a class="skip-link" href="#main">Aller au contenu</a>
+
   <header class="site-head" id="siteHead">
     <div class="topbar">
       <div class="container topbar-inner">
@@ -44,6 +47,7 @@
           <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.2 2 4.8 13.2h5.9L9.8 22l8.4-11.2h-5.9L13.2 2Z" fill="currentColor"/></svg></span>
           <span class="brand-word">Synbarq</span>
         </a>
+
         <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
           <a href="about-fr.html">À propos</a>
           <div class="nav-item has-menu">
@@ -64,7 +68,7 @@
               </div>
               <div class="nav-menu-foot">
                 <span>Vous ne savez pas par où commencer ?</span>
-                <a href="contact-fr.html">Réserver un appel de 30 minutes</a>
+                <a href="contact-fr.html">Réserver un appel de 30 minutes <span class="visually-hidden">avec un ingénieur sénior</span></a>
               </div>
             </div>
           </div>
@@ -76,6 +80,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
           </a>
         </nav>
+
         <a class="btn btn-primary btn-sm header-cta" href="contact-fr.html">Parlons-en
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
@@ -90,144 +95,630 @@
   </header>
 
   <main id="main">
-    <section class="hero">
-      <div class="container">
-        <p class="eyebrow">Toronto &middot; Vancouver &middot; À distance partout au Canada</p>
-        <h1>Conseil en infonuagique, DevOps, IA et sécurité pour les entreprises en croissance.</h1>
-        <p class="lede">Synbarq est un cabinet-conseil canadien qui aide les organisations à moderniser leur infrastructure, à automatiser leurs opérations et à bâtir les logiciels sur lesquels repose leur activité.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="services-fr.html">Découvrir nos services</a>
-          <a class="btn btn-ghost" href="contact-fr.html">Réserver une consultation</a>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="public/stock/hero-data-center.jpg" alt="" width="1280" height="448" fetchpriority="high">
+      </div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Basés au Canada, actifs à l'échelle mondiale.</p>
+          <h1 id="hero-title">Des ingénieurs séniors qui livrent.<br><em>Vous êtes propriétaire du résultat.</em></h1>
+          <p class="hero-lede">Synbarq est un cabinet-conseil canadien bâti sur des ingénieurs séniors qui remettent l'architecture, l'automatisation et la documentation - afin que votre équipe puisse tout gérer avec confiance dès la semaine suivant notre départ.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#contact">Parlez-nous de votre projet
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a class="btn btn-ghost-light btn-lg" href="#services">Découvrir les services
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+          <ul class="hero-proof" role="list">
+            <li>Équipes 100 % séniors</li>
+            <li>Conseils indépendants des fournisseurs</li>
+            <li>Toronto et Vancouver</li>
+          </ul>
         </div>
-        <ul class="hero-badges" role="list">
-          <li>Propriété canadienne</li>
-          <li>Conseils indépendants des fournisseurs</li>
-          <li>Livraison axée sur la sécurité</li>
+
+        <div class="hero-cards" role="group" aria-label="Services vedettes">
+          <a class="hero-card hero-card--flagship" href="services-fr.html#end-to-end-delivery">
+            <span class="hero-card-top">
+              <span class="hero-card-num">01</span>
+              <span class="flag">Phare</span>
+            </span>
+            <span class="hero-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+            </span>
+            <h2 class="hero-card-title">Livraison de bout en bout</h2>
+            <p>Exigences, gestion de projet, développement, tests et mise en production - une équipe sénior responsable du résultat.</p>
+            <span class="hero-card-link">Découvrir
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+          </a>
+
+          <a class="hero-card" href="services-fr.html#cloud-computing">
+            <span class="hero-card-top">
+              <span class="hero-card-num">02</span>
+            </span>
+            <span class="hero-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-7.95A6 6 0 0 1 18 9.5a4.25 4.25 0 0 1 .25 8.5H7Z"/></svg>
+            </span>
+            <h2 class="hero-card-title">Infonuagique et plateformes</h2>
+            <p>Zones d'atterrissage, Kubernetes et FinOps sur AWS, Azure et Google Cloud - conçus pour être gérés par votre équipe.</p>
+            <span class="hero-card-link">Découvrir
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+          </a>
+
+          <a class="hero-card" href="services-fr.html#ai-automation">
+            <span class="hero-card-top">
+              <span class="hero-card-num">03</span>
+            </span>
+            <span class="hero-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 4.9L19 10l-5.1 2.1L12 17l-1.9-4.9L5 10l5.1-2.1L12 3Z"/><path d="M19 15v4M17 17h4"/></svg>
+            </span>
+            <h2 class="hero-card-title">IA et données</h2>
+            <p>Assistants RAG, pipelines de données et automatisation qui méritent leur place dans vos flux de travail.</p>
+            <span class="hero-card-link">Découvrir
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+          </a>
+
+          <a class="hero-card" href="services-fr.html#cybersecurity">
+            <span class="hero-card-top">
+              <span class="hero-card-num">04</span>
+            </span>
+            <span class="hero-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 3 8.2 7 10 4-1.8 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <h2 class="hero-card-title">Sécurité et conformité</h2>
+            <p>SOC 2, PIPEDA et contrôles zéro confiance, documentés et prêts pour l'audit.</p>
+            <span class="hero-card-link">Découvrir
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="platforms" aria-label="Plateformes avec lesquelles nous travaillons">
+      <div class="container platforms-inner">
+        <p class="platforms-label">Plateformes avec lesquelles nous travaillons au quotidien</p>
+        <ul role="list">
+          <li>AWS</li>
+          <li>Azure</li>
+          <li>Google Cloud</li>
+          <li>Kubernetes</li>
+          <li>Terraform</li>
+          <li>Snowflake</li>
+          <li>Databricks</li>
         </ul>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="services-heading">
+    <section class="section services" id="services" aria-labelledby="services-title">
       <div class="container">
-        <h2 id="services-heading" class="section-title">Ce que nous faisons</h2>
-        <p class="section-lede">Dix pratiques, un objectif : une infrastructure et des logiciels qui font progresser votre entreprise - et qui résistent aux audits.</p>
-        <div class="grid grid-3">
-          <article class="card card-featured">
-            <p class="card-kicker">Service phare</p>
-            <h3>Livraison de bout en bout</h3>
-            <p>Collecte des exigences, gestion de projet, réalisation, tests et livraison - une seule équipe expérimentée, responsable du premier atelier jusqu'à la mise en production.</p>
-          </article>
-          <article class="card">
-            <h3>Infonuagique</h3>
-            <p>Zones de déploiement, plateformes Kubernetes et FinOps sur AWS, Azure et Google Cloud - bien conçues dès le départ.</p>
-          </article>
-          <article class="card">
-            <h3>DevOps et ingénierie de plateforme</h3>
-            <p>Pipelines CI/CD, infrastructure en tant que code et observabilité pour que vos équipes livrent en toute confiance.</p>
-          </article>
-          <article class="card">
-            <h3>Développement logiciel</h3>
-            <p>Applications infonuagiques, API et modernisation d'applications existantes, réalisées par des ingénieurs canadiens expérimentés.</p>
-          </article>
-          <article class="card">
-            <h3>IA et automatisation</h3>
-            <p>De l'IA pratique : assistants basés sur les grands modèles de langage, automatisation des flux de travail et MLOps rentables.</p>
-          </article>
-          <article class="card">
-            <h3>Mégadonnées et analytique</h3>
-            <p>Entrepôts de données, pipelines en temps réel et tableaux de bord qui transforment vos données en décisions.</p>
-          </article>
-          <article class="card">
-            <h3>Migration d'infrastructure</h3>
-            <p>Sortie de centre de données et migration vers l'infonuagique avec des basculements à faible interruption et sans surprises.</p>
-          </article>
-          <article class="card">
-            <h3>Tests et assurance de sécurité</h3>
-            <p>Modélisation des menaces, SAST et DAST, détection des secrets et des vulnérabilités de conteneurs, tests d'intrusion et assurance continue intégrée à votre pipeline.</p>
-          </article>
-          <article class="card">
-            <h3>Services de cybersécurité</h3>
-            <p>Conseil RSSI à temps partiel, équipe rouge, évaluation infonuagique et des identités, détection gérée et réponse aux incidents - une seule équipe responsable.</p>
-          </article>
-          <article class="card">
-            <h3>Conformité et certification</h3>
-            <p>SOC 2, ISO/CEI 27001, PCI DSS, HIPAA, RGPD et NIST CSF - de l'analyse des écarts à la collecte de preuves et au soutien lors de l'audit.</p>
-          </article>
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow">Ce que nous faisons</p>
+            <h2 id="services-title">Dix pratiques.<br><em>Une équipe responsable.</em></h2>
+          </div>
+          <p class="section-lede">Du premier atelier à la semaine suivant la mise en production, vous travaillez avec des ingénieurs séniors qui bâtissent, documentent et remettent les clés. Choisissez une pratique pour voir à quoi cela ressemble.</p>
         </div>
-        <p class="section-more"><a class="text-link" href="services-fr.html">Voir tous les services en détail →</a></p>
+
+        <div class="services-layout">
+          <div class="service-tabs" role="tablist" aria-label="Services vedettes" aria-orientation="vertical">
+            <button class="service-tab is-active" id="tab-delivery" type="button" role="tab" aria-selected="true" aria-controls="panel-delivery" tabindex="0">
+              <span class="tab-num">01</span>
+              <span class="tab-label">Livraison de bout en bout <span class="tab-flag">Phare</span></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <button class="service-tab" id="tab-cloud" type="button" role="tab" aria-selected="false" aria-controls="panel-cloud" tabindex="-1">
+              <span class="tab-num">02</span>
+              <span class="tab-label">Infonuagique et plateformes</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <button class="service-tab" id="tab-ai" type="button" role="tab" aria-selected="false" aria-controls="panel-ai" tabindex="-1">
+              <span class="tab-num">03</span>
+              <span class="tab-label">IA et données</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <button class="service-tab" id="tab-software" type="button" role="tab" aria-selected="false" aria-controls="panel-software" tabindex="-1">
+              <span class="tab-num">04</span>
+              <span class="tab-label">Développement logiciel</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <button class="service-tab" id="tab-security" type="button" role="tab" aria-selected="false" aria-controls="panel-security" tabindex="-1">
+              <span class="tab-num">05</span>
+              <span class="tab-label">Cybersécurité</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <button class="service-tab" id="tab-compliance" type="button" role="tab" aria-selected="false" aria-controls="panel-compliance" tabindex="-1">
+              <span class="tab-num">06</span>
+              <span class="tab-label">Conformité et certification</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <button class="service-tab" id="tab-talent" type="button" role="tab" aria-selected="false" aria-controls="panel-talent" tabindex="-1">
+              <span class="tab-num">07</span>
+              <span class="tab-label">Talents TI et dotation</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+
+          <div class="service-panels">
+            <div class="service-panel" id="panel-delivery" role="tabpanel" aria-labelledby="tab-delivery" tabindex="0">
+              <p class="panel-kicker">Pratique 01 · Phare</p>
+              <h3>Une équipe, des exigences jusqu'à la production.</h3>
+              <p class="panel-copy">Faites appel à nous lorsque le résultat compte plus que l'organigramme. Nous recueillons les exigences, pilotons le plan, développons et testons la solution, et restons jusqu'à la mise en production - avec un seul responsable sénior qui répond de l'ensemble.</p>
+              <ul class="cap-list" role="list">
+                <li>Collecte des exigences et cadrage</li>
+                <li>Gestion de projet et rapports</li>
+                <li>Développement, tests et mise en production</li>
+                <li>Mise en production, formation et transfert</li>
+              </ul>
+              <div class="panel-foot">
+                <p class="panel-foot-meta"><span class="panel-foot-label">Forme type</span>6 à 16 semaines · périmètre fixe · responsable sénior nommé</p>
+                <a class="link-arrow" href="services-fr.html#end-to-end-delivery">Voir la livraison de bout en bout
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="service-panel" id="panel-cloud" role="tabpanel" aria-labelledby="tab-cloud" tabindex="0" hidden>
+              <p class="panel-kicker">Pratique 02</p>
+              <h3>Une plateforme infonuagique que vos ingénieurs peuvent gérer sans forfait de soutien.</h3>
+              <p class="panel-copy">Zones d'atterrissage, plateformes Kubernetes et FinOps sur AWS, Azure ou Google Cloud - construites avec de l'infrastructure en tant que code dès le premier jour, pour une plateforme reproductible et des coûts visibles.</p>
+              <ul class="cap-list" role="list">
+                <li>Zones d'atterrissage et garde-fous</li>
+                <li>Kubernetes et ingénierie de plateformes</li>
+                <li>Infrastructure en tant que code</li>
+                <li>Revues de coûts et de fiabilité</li>
+              </ul>
+              <div class="panel-foot">
+                <p class="panel-foot-meta"><span class="panel-foot-label">Forme type</span>4 à 12 semaines · évaluation ou intégration</p>
+                <a class="link-arrow" href="services-fr.html#cloud-computing">Voir l'infonuagique et les plateformes
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="service-panel" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai" tabindex="0" hidden>
+              <p class="panel-kicker">Pratique 03</p>
+              <h3>De l'IA et des données qui méritent leur place dans vos flux de travail.</h3>
+              <p class="panel-copy">IA et ingénierie des données concrètes : assistants RAG ancrés dans vos propres documents, pipelines qui se réconcilient et automatisation qui élimine l'étape manuelle au lieu d'ajouter un autre tableau de bord.</p>
+              <ul class="cap-list" role="list">
+                <li>Assistants RAG et LLM</li>
+                <li>Entrepôts de données et pipelines en continu</li>
+                <li>Automatisation des flux de travail</li>
+                <li>MLOps et évaluation</li>
+              </ul>
+              <div class="panel-foot">
+                <p class="panel-foot-meta"><span class="panel-foot-label">Forme type</span>4 à 10 semaines · du prototype à la production</p>
+                <a class="link-arrow" href="services-fr.html#ai-automation">Voir l'IA et les données
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="service-panel" id="panel-software" role="tabpanel" aria-labelledby="tab-software" tabindex="0" hidden>
+              <p class="panel-kicker">Pratique 04</p>
+              <h3>Des logiciels développés par des séniors, documentés et testés.</h3>
+              <p class="panel-copy">Applications infonuagiques, API et modernisation d'applications existantes livrées par des ingénieurs séniors canadiens qui écrivent les tests et la documentation - et travaillent en binôme avec votre équipe pour que les connaissances restent.</p>
+              <ul class="cap-list" role="list">
+                <li>Applications infonuagiques et API</li>
+                <li>Modernisation d'applications existantes</li>
+                <li>Automatisation des tests</li>
+                <li>Revues d'architecture</li>
+              </ul>
+              <div class="panel-foot">
+                <p class="panel-foot-meta"><span class="panel-foot-label">Forme type</span>Livraison intégrée ou à périmètre fixe</p>
+                <a class="link-arrow" href="services-fr.html#development">Voir le développement logiciel
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="service-panel" id="panel-security" role="tabpanel" aria-labelledby="tab-security" tabindex="0" hidden>
+              <p class="panel-kicker">Pratique 05</p>
+              <h3>Des conseils en sécurité de la part de gens qui bâtissent aussi les systèmes.</h3>
+              <p class="panel-copy">Conseil vCISO, évaluations de l'infonuagique et des identités, tests d'intrusion et réponse aux incidents - une équipe responsable, plutôt qu'un relais entre trois fournisseurs.</p>
+              <ul class="cap-list" role="list">
+                <li>vCISO et stratégie de sécurité</li>
+                <li>Évaluation de l'infonuagique et des identités</li>
+                <li>Tests d'intrusion et équipe rouge</li>
+                <li>Détection et réponse</li>
+              </ul>
+              <div class="panel-foot">
+                <p class="panel-foot-meta"><span class="panel-foot-label">Forme type</span>Évaluation ou accompagnement continu</p>
+                <a class="link-arrow" href="services-fr.html#cybersecurity">Voir la cybersécurité
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="service-panel" id="panel-compliance" role="tabpanel" aria-labelledby="tab-compliance" tabindex="0" hidden>
+              <p class="panel-kicker">Pratique 06</p>
+              <h3>De l'évaluation des écarts à la préparation à l'audit, sans panique.</h3>
+              <p class="panel-copy">SOC 2, ISO/IEC 27001, PCI DSS, HIPAA, RGPD et NIST CSF - nous structurons les contrôles, rédigeons les politiques que votre équipe suivra vraiment et automatisons la piste de preuves.</p>
+              <ul class="cap-list" role="list">
+                <li>Évaluation des écarts et feuille de route</li>
+                <li>Conception des politiques et contrôles</li>
+                <li>Automatisation des preuves</li>
+                <li>Soutien à l'audit et à la certification</li>
+              </ul>
+              <div class="panel-foot">
+                <p class="panel-foot-meta"><span class="panel-foot-label">Forme type</span>8 à 16 semaines jusqu'à la préparation à l'audit</p>
+                <a class="link-arrow" href="services-fr.html#compliance">Voir la conformité et la certification
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="service-panel" id="panel-talent" role="tabpanel" aria-labelledby="tab-talent" tabindex="0" hidden>
+              <p class="panel-kicker">Pratique 07</p>
+              <h3>Des praticiens séniors, évalués par le responsable qui fait le travail.</h3>
+              <p class="panel-copy">Dotation contractuelle, recrutement permanent, contrat avec option d'embauche et équipes projet complètes. Chaque candidat est évalué par un praticien sénior de Synbarq, et non par un filtre de mots-clés.</p>
+              <ul class="cap-list" role="list">
+                <li>Dotation contractuelle</li>
+                <li>Recrutement permanent</li>
+                <li>Contrat avec option d'embauche</li>
+                <li>Équipes de projet</li>
+              </ul>
+              <div class="panel-foot">
+                <p class="panel-foot-meta"><span class="panel-foot-label">Rôles que nous plaçons</span>Infonuagique · DevOps · IA/ML · Données · Sécurité · QA · Livraison</p>
+                <a class="link-arrow" href="services-fr.html#talent-staffing">Voir les talents TI et la dotation
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section section-alt" aria-labelledby="engage-heading">
-      <div class="container">
-        <h2 id="engage-heading" class="section-title">Notre approche</h2>
-        <div class="grid grid-3">
-          <div class="step">
-            <span class="step-number" aria-hidden="true">01</span>
-            <h3>Évaluer</h3>
-            <p>Un mandat court à portée fixe pour cartographier votre situation, vos risques et les occasions les plus rentables.</p>
-          </div>
-          <div class="step">
-            <span class="step-number" aria-hidden="true">02</span>
-            <h3>Construire</h3>
-            <p>Nous concevons, livrons et documentons la solution avec votre équipe - sans boîte noire ni dépendance.</p>
-          </div>
-          <div class="step">
-            <span class="step-number" aria-hidden="true">03</span>
-            <h3>Exploiter et transférer</h3>
-            <p>Exploitation gérée là où vous le souhaitez, transfert des connaissances là où vous préférez l'assumer. Vous restez propriétaire du résultat.</p>
+    <section class="section section--alt expertise" id="expertise" aria-labelledby="expertise-title">
+      <div class="container expertise-grid">
+        <div class="expertise-media">
+          <figure>
+            <img src="public/stock/workshop-team.jpg" alt="Une équipe réunie autour d'une table avec des ordinateurs portables, examinant des graphiques pendant une séance de travail" width="1280" height="771" loading="lazy" decoding="async">
+          </figure>
+          <div class="expertise-stamp" aria-hidden="true">
+            <span>Dirigé par des séniors</span>
+            <strong>Vous êtes propriétaire<br>du résultat.</strong>
           </div>
         </div>
-        <p class="section-more"><a class="text-link" href="services-fr.html#end-to-end-delivery">Besoin de gérer tout le cycle de vie ? Découvrez la livraison de bout en bout →</a></p>
+
+        <div class="expertise-copy">
+          <p class="eyebrow">Pourquoi Synbarq</p>
+          <h2 id="expertise-title">Conçu pour être remis,<br><em>pas pour être retenu.</em></h2>
+          <p class="section-lede">Secteurs différents, même test : votre équipe peut-elle gérer la solution avec confiance après notre départ ? Choisissez un secteur pour voir ce que nous trouvons et corrigeons le plus souvent.</p>
+
+          <div class="sector-tabs" role="tablist" aria-label="Secteurs que nous servons">
+            <button class="sector-tab" id="sector-tab-finance" type="button" role="tab" aria-selected="true" aria-controls="sector-finance" tabindex="0">Services financiers</button>
+            <button class="sector-tab" id="sector-tab-health" type="button" role="tab" aria-selected="false" aria-controls="sector-health" tabindex="-1">Santé</button>
+            <button class="sector-tab" id="sector-tab-public" type="button" role="tab" aria-selected="false" aria-controls="sector-public" tabindex="-1">Secteur public</button>
+            <button class="sector-tab" id="sector-tab-commerce" type="button" role="tab" aria-selected="false" aria-controls="sector-commerce" tabindex="-1">Logistique et SaaS</button>
+          </div>
+
+          <div class="sector-panel" id="sector-finance" role="tabpanel" aria-labelledby="sector-tab-finance" tabindex="0">
+            <h3>Un infonuagique prêt pour les preuves, pour les équipes réglementées.</h3>
+            <p>Zones d'atterrissage et pistes de preuves pour les équipes soumises à SOC 2, PCI DSS et aux exigences d'OSFI - conçues pour que l'audit soit un sous-produit, pas une intervention d'urgence.</p>
+            <ul class="check-list" role="list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Zones d'atterrissage AWS ou Azure cloisonnées</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Contrôles associés à SOC 2 et PCI DSS</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Manuels d'exploitation que votre équipe de plateforme peut assumer</li>
+            </ul>
+          </div>
+
+          <div class="sector-panel" id="sector-health" role="tabpanel" aria-labelledby="sector-tab-health" tabindex="0" hidden>
+            <h3>Des plateformes de données respectueuses de la vie privée pour les équipes de soins.</h3>
+            <p>Des plateformes conformes à PIPEDA et à la PHIPA, auxquelles les cliniciens et les responsables de la vie privée peuvent faire confiance, sans ralentir les personnes qui en dépendent.</p>
+            <ul class="check-list" role="list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Flux de données protégés dès la conception</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Contrôles d'accès et d'identité vérifiables</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Intégration de systèmes existants sans interruption</li>
+            </ul>
+          </div>
+
+          <div class="sector-panel" id="sector-public" role="tabpanel" aria-labelledby="sector-tab-public" tabindex="0" hidden>
+            <p class="eyebrow">Modernisation du secteur public</p>
+            <h3>Des systèmes que votre personnel peut gérer après la fin du contrat.</h3>
+            <p>Des plateformes accessibles et documentées, et une remise écrite - pour que le fournisseur suivant hérite d'un système fonctionnel, pas d'un mystère.</p>
+            <ul class="check-list" role="list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Options d'architecture indépendantes des fournisseurs</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Accessibilité et sécurité intégrées</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Transfert des connaissances comme livrable</li>
+            </ul>
+          </div>
+
+          <div class="sector-panel" id="sector-commerce" role="tabpanel" aria-labelledby="sector-tab-commerce" tabindex="0" hidden>
+            <h3>Des mises en production toutes les deux semaines, sans exploits héroïques.</h3>
+            <p>Ingénierie de plateformes et équipes de livraison intégrées qui assurent le rythme des mises en production pendant que vos produits et vos routes grandissent.</p>
+            <ul class="check-list" role="list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>CI/CD et infrastructure en tant que code</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Observation qui alerte la bonne personne</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Responsables de livraison séniors intégrés à votre équipe</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="industries-heading">
-      <div class="container">
-        <h2 id="industries-heading" class="section-title">Secteurs desservis</h2>
-        <p class="section-lede">Nous travaillons avec des entreprises réglementées et en pleine croissance partout au Canada.</p>
-        <ul class="pill-list" role="list">
-          <li>Services financiers</li>
-          <li>Santé</li>
-          <li>Secteur public</li>
-          <li>Commerce de détail et commerce en ligne</li>
-          <li>Logistique et fabrication</li>
-          <li>SaaS et jeunes entreprises</li>
+    <section class="standards" aria-labelledby="standards-title">
+      <div class="container standards-inner">
+        <p class="eyebrow eyebrow--light eyebrow--center">La norme Synbarq</p>
+        <h2 class="standards-quote" id="standards-title">« Pas de boîtes noires. Pas de dépendance. Pas de banc de juniors qui apprennent sur votre budget. »</h2>
+        <p class="standards-lede">C'est tout le discours commercial. Le reste, c'est de l'ingénierie.</p>
+        <ul class="standards-list" role="list">
+          <li>
+            <strong>Séniors uniquement</strong>
+            <span>Les personnes qui présentent le mandat sont celles qui le réalisent - et celles qui en remettent les clés.</span>
+          </li>
+          <li>
+            <strong>Indépendants des fournisseurs</strong>
+            <span>Nous ne vendons pas de licences et ne touchons pas de commissions de recommandation : notre recommandation ne concerne que votre résultat.</span>
+          </li>
+          <li>
+            <strong>Propriété canadienne</strong>
+            <span>Des racines à Toronto et Vancouver, avec des livraisons partout au Canada et pour des équipes actives à l'échelle mondiale.</span>
+          </li>
         </ul>
       </div>
     </section>
 
-    <section class="section section-alt" aria-labelledby="talent-heading" id="talent">
-      <div class="container">
-        <h2 id="talent-heading" class="section-title">Talents TI et dotation</h2>
-        <p class="section-lede">Nous plaçons des professionnels du même calibre que ceux que nous affectons à nos propres mandats - des praticiens canadiens expérimentés, évalués par nos chefs de pratique.</p>
-        <div class="grid grid-2">
-          <article class="card">
-            <h3>Dotation contractuelle</h3>
-            <p>Ingénieurs et spécialistes expérimentés intégrés à votre équipe pour un projet ou une période déterminée.</p>
-          </article>
-          <article class="card">
-            <h3>Recrutement permanent</h3>
-            <p>Définition du rôle, présélection et évaluation technique menées par le chef de pratique qui connaît le travail.</p>
-          </article>
-          <article class="card">
-            <h3>Contrat avec option d'embauche</h3>
-            <p>Commencez par un mandat à durée fixe et passez au permanent lorsque les deux parties sont convaincues.</p>
-          </article>
-          <article class="card">
-            <h3>Équipes de projet</h3>
-            <p>Une équipe multidisciplinaire prête à l'emploi - chef, ingénieurs et assurance qualité - assemblée pour votre initiative et responsable de la livraison.</p>
-          </article>
+    <section class="section section--dark process" id="process" aria-labelledby="process-title">
+      <div class="container process-grid">
+        <div class="process-intro">
+          <p class="eyebrow eyebrow--light">Comment nous livrons</p>
+          <h2 id="process-title">Un processus<br><em>sans boîtes noires.</em></h2>
+          <p>Cinq étapes, écrites, avec votre équipe dans la pièce. Chaque étape se termine par un livrable que vous conservez.</p>
+          <a class="link-arrow link-arrow--light" href="services-fr.html#end-to-end-delivery">Voir comment fonctionne la livraison de bout en bout
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
         </div>
-        <p class="section-more"><a class="text-link" href="services-fr.html#talent-staffing">Voir les rôles que nous plaçons et notre processus d'évaluation →</a></p>
+
+        <div class="process-list">
+          <details class="process-step" name="process" open>
+            <summary>
+              <span class="step-num">01</span>
+              <span class="step-title">Découverte et cadrage</span>
+              <span class="step-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="step-body">
+              <p>Un atelier court à périmètre fixe avec les personnes qui feront le travail. Nous dressons l'état actuel, les contraintes et le résultat qui vaut l'investissement.</p>
+              <p class="step-deliverable"><span>Vous conservez</span> Un cadrage écrit, un registre des risques et une définition de « terminé ».</p>
+            </div>
+          </details>
+
+          <details class="process-step" name="process">
+            <summary>
+              <span class="step-num">02</span>
+              <span class="step-title">Architecture et plan</span>
+              <span class="step-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="step-body">
+              <p>Des options avec leurs compromis, pas une seule réponse. Vous obtenez l'architecture cible, le plan de livraison et les décisions attendues de votre part - par écrit.</p>
+              <p class="step-deliverable"><span>Vous conservez</span> Un dossier de décision d'architecture et une feuille de route de livraison.</p>
+            </div>
+          </details>
+
+          <details class="process-step" name="process">
+            <summary>
+              <span class="step-num">03</span>
+              <span class="step-title">Développer à découvert</span>
+              <span class="step-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="step-body">
+              <p>Les ingénieurs séniors travaillent dans vos dépôts et vos mêlées quotidiennes. Le progrès est visible chaque semaine et rien n'est gardé pour une grande révélation.</p>
+              <p class="step-deliverable"><span>Vous conservez</span> Des logiciels fonctionnels, des tests et une démonstration à chaque sprint.</p>
+            </div>
+          </details>
+
+          <details class="process-step" name="process">
+            <summary>
+              <span class="step-num">04</span>
+              <span class="step-title">Durcir et tester</span>
+              <span class="step-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="step-body">
+              <p>La sécurité, la performance et les modes de défaillance sont testés avant la mise en production - y compris le retour arrière que vous espérez ne jamais utiliser.</p>
+              <p class="step-deliverable"><span>Vous conservez</span> Les preuves de tests, les manuels d'exploitation et un retour arrière répété.</p>
+            </div>
+          </details>
+
+          <details class="process-step" name="process">
+            <summary>
+              <span class="step-num">05</span>
+              <span class="step-title">Transmettre et rester disponible</span>
+              <span class="step-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="step-body">
+              <p>Nous présentons l'architecture, l'automatisation et l'exploitation à votre équipe. Puis nous restons joignables pour les questions qui n'apparaissent qu'en deuxième semaine.</p>
+              <p class="step-deliverable"><span>Vous conservez</span> La documentation, des séances de formation et un suivi à 30 jours.</p>
+            </div>
+          </details>
+        </div>
       </div>
     </section>
 
-    <section class="cta-band">
+    <section class="section cases" id="engagements" aria-labelledby="cases-title">
       <div class="container">
-        <h2>Vous ne savez pas par où commencer ?</h2>
-        <p>Parlez-nous de votre infrastructure et de vos objectifs - nous vous donnerons une évaluation honnête, même si la réponse est « vous n'avez pas encore besoin de nous ».</p>
-        <a class="btn btn-light" href="contact-fr.html">Nous parler</a>
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow">Aperçus de mandats</p>
+            <h2 id="cases-title">Conçu pour des problèmes<br><em>comme les vôtres.</em></h2>
+          </div>
+          <div>
+            <p class="section-lede">Trois mandats pour lesquels on fait appel à nous encore et encore - anonymisés, montrant la forme du travail et ce à quoi ressemble le succès.</p>
+            <a class="link-arrow" href="services-fr.html">Voir les dix pratiques
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="case-grid">
+          <article class="case-card">
+            <a class="case-media" href="insights-landing-zones-fr.html" aria-label="Lire notre approche d'une sortie de centre de données">
+              <img src="public/stock/case-cloud-migration.jpg" alt="Gros plan de baies de serveurs éclairées en bleu dans un centre de données" width="1280" height="854" loading="lazy" decoding="async">
+              <span class="case-tag">Sortie du nuage</span>
+            </a>
+            <div class="case-body">
+              <p class="case-meta">Logistique · Plan de 12 semaines</p>
+              <h3><a href="insights-landing-zones-fr.html">Sortie de centre de données, sans drame</a></h3>
+              <p>Un exploitant national devait sortir trois charges de travail critiques d'une installation vieillissante sans week-end d'interruption. Nous avons bâti la zone d'atterrissage, l'avons codifiée et répété la bascule deux fois.</p>
+              <p class="case-outcome"><span>Résultat</span> Plan de sortie en 12 semaines ; l'équipe de plateforme gère le Terraform.</p>
+              <a class="link-arrow" href="insights-landing-zones-fr.html">Lire l'approche
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <a class="case-media" href="services-fr.html#compliance" aria-label="Voir nos services de conformité et de certification">
+              <img src="public/stock/insight-compliance.jpg" alt="Gros plan de code source sur un écran servant à automatiser les preuves de conformité" width="1280" height="854" loading="lazy" decoding="async">
+              <span class="case-tag">Préparation SOC 2</span>
+            </a>
+            <div class="case-body">
+              <p class="case-meta">SaaS B2B · Conformité</p>
+              <h3><a href="services-fr.html#compliance">Des preuves prêtes pour l'audit en pilote automatique</a></h3>
+              <p>Les contrats avec les grandes entreprises bloquaient à l'étape de l'examen de sécurité. Nous avons associé les contrôles à SOC 2, automatisé la collecte des preuves dans la CI et rédigé les politiques que l'équipe suit vraiment.</p>
+              <p class="case-outcome"><span>Résultat</span> Une piste de preuves active sans embauche en conformité.</p>
+              <a class="link-arrow" href="services-fr.html#compliance">Voir la pratique
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <a class="case-media" href="services-fr.html#end-to-end-delivery" aria-label="Voir notre service de livraison de bout en bout">
+              <img src="public/stock/case-delivery-team.jpg" alt="Un ordinateur portable affichant du code source sur un bureau lumineux, près d'un second écran" width="1280" height="852" loading="lazy" decoding="async">
+              <span class="case-tag">Renfort de livraison</span>
+            </a>
+            <div class="case-body">
+              <p class="case-meta">Produit de paiements · Équipe intégrée</p>
+              <h3><a href="services-fr.html#end-to-end-delivery">Une équipe de livraison restée après la mise en production</a></h3>
+              <p>Une replatformisation bloquée avait manqué deux échéances. Nous avons intégré un responsable de livraison sénior et deux ingénieurs, adopté des mises en production aux deux semaines et intégré les tests au pipeline.</p>
+              <p class="case-outcome"><span>Résultat</span> Première mise en production en 30 jours ; transfert intégré à chaque sprint.</p>
+              <a class="link-arrow" href="services-fr.html#end-to-end-delivery">Voir la pratique
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt insights" id="insights" aria-labelledby="insights-title">
+      <div class="container">
+        <div class="section-head section-head--row">
+          <div>
+            <p class="eyebrow">Perspectives</p>
+            <h2 id="insights-title">Des notes issues <em>du terrain.</em></h2>
+          </div>
+          <a class="link-arrow" href="insights-fr.html">Toutes les perspectives
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+
+        <div class="insight-grid">
+          <article class="insight-card">
+            <a class="insight-media" href="insights-landing-zones-fr.html" tabindex="-1" aria-hidden="true">
+              <img src="public/stock/insight-platform.jpg" alt="" width="1280" height="853" loading="lazy" decoding="async">
+            </a>
+            <p class="insight-meta"><span>Infonuagique</span><time datetime="2026-12-08">8 décembre 2026</time></p>
+            <h3><a href="insights-landing-zones-fr.html">Des zones d'atterrissage que votre équipe peut vraiment gérer</a></h3>
+            <p>La zone d'atterrissage n'est pas le livrable. C'est une plateforme que vos ingénieurs peuvent exploiter sans nous. Voici la différence.</p>
+            <a class="link-arrow" href="insights-landing-zones-fr.html" aria-label="Lire Des zones d'atterrissage que votre équipe peut vraiment gérer">Lire la note
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </article>
+
+          <article class="insight-card">
+            <a class="insight-media" href="insights-soc2-evidence-fr.html" tabindex="-1" aria-hidden="true">
+              <img src="public/stock/case-security-analyst.jpg" alt="" width="1280" height="714" loading="lazy" decoding="async">
+            </a>
+            <p class="insight-meta"><span>Conformité</span><time datetime="2026-11-24">24 novembre 2026</time></p>
+            <h3><a href="insights-soc2-evidence-fr.html">Des preuves SOC 2 sans intervention d'urgence</a></h3>
+            <p>Comment recueillir les preuves d'audit comme sous-produit du travail d'ingénierie normal - plutôt que de capturer des tableaux de bord la semaine avant l'arrivée de l'auditeur.</p>
+            <a class="link-arrow" href="insights-soc2-evidence-fr.html" aria-label="Lire Des preuves SOC 2 sans intervention d'urgence">Lire la note
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </article>
+
+          <article class="insight-card">
+            <a class="insight-media" href="insights-fr.html" tabindex="-1" aria-hidden="true">
+              <img src="public/stock/workshop-team.jpg" alt="" width="1280" height="771" loading="lazy" decoding="async">
+            </a>
+            <p class="insight-meta"><span>Guide pratique</span>Transfert</p>
+            <h3><a href="insights-fr.html">La liste de transfert que nous utilisons à chaque mandat</a></h3>
+            <p>Notes d'architecture, manuels d'exploitation, accès, coûts, risques connus : les douze éléments sans lesquels nous ne fermons pas un projet.</p>
+            <a class="link-arrow" href="insights-fr.html" aria-label="Lire La liste de transfert que nous utilisons à chaque mandat">Lire la note
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow eyebrow--light">Entamons la conversation</p>
+          <h2 id="contact-title">Dites-nous ce que<br><em>vous bâtissez.</em></h2>
+          <p>Une demi-heure avec un ingénieur sénior, pas avec un représentant commercial. Nous vous dirons si nous sommes le bon choix, ce que nous ferions d'abord et ce que cela demanderait.</p>
+          <ul class="contact-points" role="list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+              Une réponse en un jour ouvrable
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+              Aucune obligation et aucune présentation commerciale
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+              Une entente de confidentialité disponible avant le premier appel
+            </li>
+          </ul>
+          <div class="contact-direct">
+            <span>Vous préférez courriel ?</span>
+            <a href="mailto:hello@synbarq.ca">hello@synbarq.ca</a>
+          </div>
+        </div>
+
+        <form class="contact-form" data-contact-form data-api="api/contact.php" method="post" action="api/contact.php" novalidate>
+          <h3 class="form-title">Réserver un appel de 30 minutes</h3>
+          <div class="field-row">
+            <div class="field">
+              <label for="name">Nom</label>
+              <input type="text" id="name" name="name" autocomplete="name" maxlength="120" required aria-describedby="name-error">
+              <p class="field-error" id="name-error" data-error-for="name"></p>
+            </div>
+            <div class="field">
+              <label for="email">Courriel professionnel</label>
+              <input type="email" id="email" name="email" autocomplete="email" maxlength="190" required aria-describedby="email-error">
+              <p class="field-error" id="email-error" data-error-for="email"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="company">Entreprise <span class="optional">(facultatif)</span></label>
+            <input type="text" id="company" name="company" autocomplete="organization" maxlength="190" aria-describedby="company-error">
+            <p class="field-error" id="company-error" data-error-for="company"></p>
+          </div>
+          <div class="field">
+            <label for="message">Que bâtissez-vous ?</label>
+            <textarea id="message" name="message" rows="4" maxlength="5000" required aria-describedby="message-error" placeholder="Une phrase ou deux sur le projet, l'échéance ou le problème à résoudre."></textarea>
+            <p class="field-error" id="message-error" data-error-for="message"></p>
+          </div>
+          <div class="hp-field" aria-hidden="true">
+            <label for="website">Site web</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="btn btn-primary btn-lg form-submit" type="submit">Envoyer la demande
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </button>
+          <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+          <p class="form-note">Nous utilisons vos coordonnées uniquement pour répondre à cette demande. <a href="privacy-fr.html">Politique de confidentialité</a>.</p>
+        </form>
       </div>
     </section>
   </main>
