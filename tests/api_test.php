@@ -97,7 +97,7 @@ function valid_contact(string $name = 'Grace Hopper', string $email = 'grace@exa
 
 /* ---------------- reset ---------------- */
 
-foreach (['contact_message_notes', 'contact_messages', 'rate_limits', 'admins'] as $table) {
+foreach (['blog_posts', 'contact_message_notes', 'contact_messages', 'rate_limits', 'admins'] as $table) {
     $pdo->exec("DELETE FROM {$table}");
     $pdo->exec("ALTER TABLE {$table} AUTO_INCREMENT = 1");
 }
@@ -292,6 +292,126 @@ eq('restore returns 200', $r['status'], 200);
 eq('restored row has no deleted_at', $pdo->query('SELECT deleted_at FROM contact_messages WHERE id = ' . $first)->fetchColumn(), null);
 $r = http('admin', 'GET', '/api/admin/messages.php');
 check('restored message is back in the inbox', in_array($first, array_column($r['body']['data']['items'] ?? [], 'id'), true));
+
+echo "\nblog\n";
+
+function valid_blog_post(array $over = []): array
+{
+    return array_merge([
+        'title' => 'Landing zones that your team can actually run',
+        'slug' => 'landing-zones-team-can-run',
+        'excerpt' => 'A practical checklist for a cloud landing zone that operators can own after handover.',
+        'category' => 'Cloud & Platform',
+        'tags' => ['Landing zone', 'AWS'],
+        'cover_image' => 'public/stock/insight-platform.jpg',
+        'cover_alt' => 'Server racks in a data centre',
+        'author_name' => 'Synbarq Cloud Practice',
+        'author_role' => 'Principal Cloud Architect',
+        'body' => "## Start with ownership\n\nA landing zone works when the operating team can change it. This note covers the **four controls** we put in place first.\n\n- One: account structure\n- Two: guardrails\n\n> Handover starts in week one.\n\nRun `terraform plan` on every pull request.",
+        'status' => 'published',
+        'published_at' => '2026-12-15T09:00',
+    ], $over);
+}
+
+$r = http('visitor', 'GET', '/api/blog.php');
+eq('public blog list works without auth', $r['status'], 200);
+eq('public list starts empty', count($r['body']['data']['items'] ?? []), 0);
+eq('empty list reports total 0', (int) ($r['body']['data']['pagination']['total'] ?? -1), 0);
+
+$r = http('visitor', 'GET', '/api/post.php?slug=does-not-exist');
+eq('unknown slug returns 404', $r['status'], 404);
+
+$r = http('visitor', 'POST', '/api/admin/posts.php', valid_blog_post());
+eq('creating a post without admin session returns 401', $r['status'], 401);
+
+$r = http('admin', 'POST', '/api/admin/posts.php', valid_blog_post(['title' => 'X', 'slug' => 'Bad Slug!', 'category' => 'Nope', 'body' => 'short']), ['csrf' => $csrf]);
+eq('invalid post rejected with 422', $r['status'], 422);
+check('validation names the bad fields', isset($r['body']['error']['details']['title'], $r['body']['error']['details']['slug'], $r['body']['error']['details']['category'], $r['body']['error']['details']['body']));
+
+$r = http('admin', 'POST', '/api/admin/posts.php', valid_blog_post(), ['csrf' => $csrf]);
+eq('admin creates a published post', $r['status'], 201);
+$postId = (int) ($r['body']['data']['post']['id'] ?? 0);
+check('created post has an id', $postId > 0);
+eq('created post status is published', $r['body']['data']['post']['status'] ?? null, 'published');
+eq('created post gets an ISO publish date', $r['body']['data']['post']['published_at'] ?? null, '2026-12-15T09:00:00Z');
+$r = http('admin', 'POST', '/api/admin/posts.php', valid_blog_post(), ['csrf' => $csrf]);
+eq('duplicate slug rejected', $r['status'], 422);
+
+$r = http('admin', 'POST', '/api/admin/posts.php', valid_blog_post(['slug' => 'draft-only-note', 'title' => 'Draft note for internal review', 'status' => 'draft', 'published_at' => '']), ['csrf' => $csrf]);
+eq('admin creates a draft', $r['status'], 201);
+$draftId = (int) ($r['body']['data']['post']['id'] ?? 0);
+eq('draft has no publish date', $r['body']['data']['post']['published_at'] ?? null, null);
+
+$r = http('admin', 'POST', '/api/admin/posts.php', valid_blog_post(['slug' => 'future-note', 'title' => 'A note scheduled for next month', 'published_at' => '2099-01-01T09:00']), ['csrf' => $csrf]);
+eq('admin creates a scheduled post', $r['status'], 201);
+$futureId = (int) ($r['body']['data']['post']['id'] ?? 0);
+
+$r = http('visitor', 'GET', '/api/blog.php');
+eq('public list shows only the live post', count($r['body']['data']['items'] ?? []), 1);
+eq('public list item is the published post', (int) ($r['body']['data']['items'][0]['id'] ?? 0), $postId);
+check('public list hides body text', !array_key_exists('body', $r['body']['data']['items'][0] ?? []));
+eq('public pagination total is 1', (int) ($r['body']['data']['pagination']['total'] ?? -1), 1);
+eq('public categories list the practice', $r['body']['data']['categories'][0]['name'] ?? null, 'Cloud & Platform');
+
+$r = http('visitor', 'GET', '/api/blog.php?category=' . rawurlencode('Cybersecurity'));
+eq('category filter narrows the list', count($r['body']['data']['items'] ?? []), 0);
+$r = http('visitor', 'GET', '/api/blog.php?q=' . rawurlencode('handover'));
+eq('search finds the post', count($r['body']['data']['items'] ?? []), 1);
+
+$r = http('visitor', 'GET', '/api/post.php?slug=landing-zones-team-can-run');
+eq('public post endpoint returns 200', $r['status'], 200);
+eq('post html renders heading', str_contains($r['body']['data']['post']['html'] ?? '', '<h2>Start with ownership</h2>'), true);
+eq('post html renders list', str_contains($r['body']['data']['post']['html'] ?? '', '<ul>'), true);
+eq('post html renders quote', str_contains($r['body']['data']['post']['html'] ?? '', '<blockquote>'), true);
+eq('post html renders inline code', str_contains($r['body']['data']['post']['html'] ?? '', '<code>terraform plan</code>'), true);
+$r = http('visitor', 'GET', '/api/post.php?slug=draft-only-note');
+eq('draft is not public', $r['status'], 404);
+$r = http('visitor', 'GET', '/api/post.php?slug=future-note');
+eq('scheduled post is not public yet', $r['status'], 404);
+
+$r = http('admin', 'GET', '/api/admin/posts.php');
+eq('admin list returns all posts', (int) ($r['body']['data']['counts']['all'] ?? -1), 3);
+eq('admin counts split drafts and published', [(int) $r['body']['data']['counts']['published'], (int) $r['body']['data']['counts']['draft']], [2, 1]);
+$r = http('admin', 'GET', '/api/admin/posts.php?status=draft');
+eq('admin draft filter works', count($r['body']['data']['items'] ?? []), 1);
+
+$r = http('admin', 'PATCH', '/api/admin/post.php?id=' . $draftId, ['title' => 'Draft note ready for review'], ['csrf' => $csrf]);
+eq('partial update returns 200', $r['status'], 200);
+eq('partial update keeps other fields', $r['body']['data']['post']['slug'] ?? null, 'draft-only-note');
+eq('partial update saves the title', $r['body']['data']['post']['title'] ?? null, 'Draft note ready for review');
+$r = http('admin', 'PATCH', '/api/admin/post.php?id=' . $draftId, ['status' => 'published', 'published_at' => ''], ['csrf' => $csrf]);
+eq('publishing a draft returns 200', $r['status'], 200);
+eq('published draft is now live', $r['body']['data']['post']['status'] ?? null, 'published');
+check('published draft gets a publish date', !empty($r['body']['data']['post']['published_at']));
+$r = http('visitor', 'GET', '/api/blog.php');
+eq('newly published draft is public', count($r['body']['data']['items'] ?? []), 2);
+$r = http('admin', 'PATCH', '/api/admin/post.php?id=' . $draftId, ['body' => str_repeat('Body copy for the note. ', 6) . '<script>alert(1)</script>'], ['csrf' => $csrf]);
+eq('updating the body returns 200', $r['status'], 200);
+eq('script tag in body is escaped on render', str_contains(http('visitor', 'GET', '/api/post.php?slug=draft-only-note')['body']['data']['post']['html'] ?? '', '&lt;script&gt;'), true);
+eq('raw script tag is absent from rendered html', str_contains(http('visitor', 'GET', '/api/post.php?slug=draft-only-note')['body']['data']['post']['html'] ?? '', '<script>'), false);
+
+$r = http('admin', 'PATCH', '/api/admin/post.php?id=' . $draftId, ['cover_image' => 'https://evil.example/x.jpg'], ['csrf' => $csrf]);
+eq('external cover image url rejected', $r['status'], 422);
+
+$r = http('admin', 'DELETE', '/api/admin/post.php?id=' . $postId, null, ['csrf' => $csrf]);
+eq('moving a post to trash returns 200', $r['status'], 200);
+check('trashed post has deleted_at', !empty($r['body']['data']['post']['deleted_at']));
+$r = http('visitor', 'GET', '/api/post.php?slug=landing-zones-team-can-run');
+eq('trashed post is no longer public', $r['status'], 404);
+$r = http('admin', 'PATCH', '/api/admin/post.php?id=' . $postId, ['title' => 'Edited in trash'], ['csrf' => $csrf]);
+eq('editing a trashed post returns 409', $r['status'], 409);
+$r = http('admin', 'GET', '/api/admin/posts.php?view=trash');
+eq('trash view lists the trashed post', count($r['body']['data']['items'] ?? []), 1);
+$r = http('admin', 'PATCH', '/api/admin/post.php?id=' . $postId, ['restore' => true], ['csrf' => $csrf]);
+eq('restoring a trashed post returns 200', $r['status'], 200);
+eq('restored post has no deleted_at', $r['body']['data']['post']['deleted_at'] ?? 'set', null);
+$r = http('visitor', 'GET', '/api/post.php?slug=landing-zones-team-can-run');
+eq('restored post is public again', $r['status'], 200);
+
+$r = http('admin', 'GET', '/api/admin/post.php?id=999999');
+eq('missing post id returns 404', $r['status'], 404);
+$r = http('admin', 'GET', '/api/admin/post.php?id=abc');
+eq('non-numeric post id returns 422', $r['status'], 422);
 
 echo "\nlogout\n";
 

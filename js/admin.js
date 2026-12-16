@@ -135,6 +135,7 @@
     loginView.hidden = true;
     appView.hidden = false;
     $("[data-admin-name]").textContent = state.admin.name;
+    switchSection("enquiries");
     loadAdmins().then(function () {
       loadMessages(true);
       $("[data-search]").focus();
@@ -227,7 +228,7 @@
 
   /* ---------- filters ---------- */
 
-  var tabs = $$(".tab");
+  var tabs = $$('[data-section="enquiries"] .tab');
   tabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
       tabs.forEach(function (other) {
@@ -453,6 +454,404 @@
       .then(function () {
         button.disabled = Boolean(current && current.deleted_at);
       });
+  });
+
+  /* ---------- blog workspace ---------- */
+
+  var blog = {
+    loaded: false,
+    items: [],
+    counts: { all: 0, published: 0, draft: 0, trash: 0 },
+    cursor: null,
+    hasMore: false,
+    tab: "all",
+    q: "",
+    selectedId: null,
+    current: null,
+    categories: [],
+    slugTouched: false
+  };
+
+  var sectionTabs = $$("[data-section-tab]");
+  var enquiriesPane = $('[data-section="enquiries"]');
+  var blogPane = $('[data-section="blog"]');
+
+  function switchSection(name) {
+    sectionTabs.forEach(function (tab) {
+      var active = tab.getAttribute("data-section-tab") === name;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    enquiriesPane.hidden = name !== "enquiries";
+    blogPane.hidden = name !== "blog";
+    if (name === "blog" && !blog.loaded) {
+      blog.loaded = true;
+      loadPosts(true);
+    }
+  }
+
+  sectionTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      switchSection(tab.getAttribute("data-section-tab"));
+    });
+  });
+
+  var postListStatus = $("[data-post-list-status]");
+  var postList = $("[data-post-list]");
+  var postLoadMore = $("[data-post-load-more]");
+  var postSearch = $("[data-post-search]");
+  var postTabs = $$(".post-tab");
+  var postEmpty = $("[data-post-empty]");
+  var postForm = $("[data-post-form]");
+  var postStatus = $("[data-post-status]");
+  var postFormTitle = $("[data-post-form-title]");
+  var postFormMeta = $("[data-post-form-meta]");
+  var postFormBadge = $("[data-post-form-badge]");
+  var postPublishBtn = $("[data-post-publish]");
+  var postDeleteBtn = $("[data-post-delete]");
+  var postRestoreBtn = $("[data-post-restore]");
+  var postViewLink = $("[data-post-view-link]");
+  var categorySelect = $("[data-post-category]");
+
+  function slugify(text) {
+    return String(text || "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+
+  function formatPostDate(value) {
+    if (!value) return "-";
+    var date = new Date(value);
+    if (isNaN(date.getTime())) return String(value);
+    return date.toLocaleString("en-CA", {
+      year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC"
+    }) + " UTC";
+  }
+
+  function fillCategories(selected) {
+    if (!categorySelect) return;
+    categorySelect.textContent = "";
+    blog.categories.forEach(function (name) {
+      categorySelect.appendChild(el("option", { value: name }, [name]));
+    });
+    if (selected && blog.categories.indexOf(selected) !== -1) categorySelect.value = selected;
+  }
+
+  function updatePostCounts() {
+    ["all", "published", "draft", "trash"].forEach(function (key) {
+      var node = $("[data-count-" + key + "]");
+      if (node) node.textContent = String(blog.counts[key] || 0);
+    });
+  }
+
+  function postQuery() {
+    var params = new URLSearchParams();
+    params.set("limit", "25");
+    if (blog.tab === "trash") params.set("view", "trash");
+    else if (blog.tab === "published" || blog.tab === "draft") params.set("status", blog.tab);
+    if (blog.q) params.set("q", blog.q);
+    if (blog.cursor) params.set("cursor", String(blog.cursor));
+    return params.toString();
+  }
+
+  function loadPosts(reset) {
+    if (reset) {
+      blog.cursor = null;
+      blog.items = [];
+    }
+    setStatus(postListStatus, "Loading…");
+    request("posts.php?" + postQuery())
+      .then(function (result) {
+        if (result.status === 401) return showLogin("Your session expired. Sign in again.");
+        if (!result.ok) {
+          setStatus(postListStatus, errorMessage(result, "Could not load posts."), "error");
+          return;
+        }
+        var data = result.body.data;
+        blog.categories = data.categories || blog.categories;
+        if (categorySelect && !categorySelect.options.length) fillCategories();
+        blog.counts = data.counts || blog.counts;
+        updatePostCounts();
+        blog.items = reset ? data.items : blog.items.concat(data.items);
+        blog.hasMore = data.pagination.has_more;
+        blog.cursor = data.pagination.next_cursor;
+        renderPostList();
+        if (blog.items.length === 0) {
+          setStatus(postListStatus, blog.tab === "trash" ? "Trash is empty." : "No posts in this view yet.", "");
+        } else {
+          setStatus(postListStatus, "", "");
+        }
+      })
+      .catch(function () { setStatus(postListStatus, "Network problem while loading posts.", "error"); });
+  }
+
+  function renderPostList() {
+    postList.textContent = "";
+    blog.items.forEach(function (post) {
+      var isActive = post.id === blog.selectedId;
+      var trashed = Boolean(post.deleted_at);
+      var tags = [
+        el("span", { className: "badge " + (trashed ? "is-trash" : "status-" + post.status), text: trashed ? "trash" : post.status })
+      ];
+      if (post.category) tags.push(el("span", { className: "badge", text: post.category }));
+      var button = el("button", {
+        type: "button",
+        className: "message-row" + (isActive ? " is-active" : ""),
+        "aria-current": isActive ? "true" : null,
+        onclick: function () { openPost(post.id); }
+      }, [
+        el("span", { className: "message-row-top" }, [
+          el("span", { className: "message-row-name", text: post.title }),
+          el("span", { className: "message-row-time", text: formatPostDate(post.published_at || post.updated_at) })
+        ]),
+        el("p", { className: "message-row-excerpt", text: post.excerpt || "" }),
+        el("span", { className: "message-row-tags" }, tags)
+      ]);
+      postList.appendChild(el("li", {}, [button]));
+    });
+    postLoadMore.hidden = !blog.hasMore;
+  }
+
+  postTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      postTabs.forEach(function (other) {
+        other.classList.remove("is-active");
+        other.setAttribute("aria-pressed", "false");
+      });
+      tab.classList.add("is-active");
+      tab.setAttribute("aria-pressed", "true");
+      blog.tab = tab.getAttribute("data-post-tab");
+      loadPosts(true);
+    });
+  });
+
+  var postSearchTimer = null;
+  postSearch.addEventListener("input", function (event) {
+    var value = event.target.value.trim();
+    clearTimeout(postSearchTimer);
+    postSearchTimer = setTimeout(function () {
+      blog.q = value;
+      loadPosts(true);
+    }, 300);
+  });
+
+  postLoadMore.addEventListener("click", function () { loadPosts(false); });
+
+  function clearFieldErrors() {
+    $$("[data-error-for]", postForm).forEach(function (node) { node.textContent = ""; });
+    $$("input, select, textarea", postForm).forEach(function (node) { node.removeAttribute("aria-invalid"); });
+  }
+
+  function showFieldErrors(details) {
+    var firstControl = null;
+    Object.keys(details || {}).forEach(function (key) {
+      var message = details[key] && details[key][0] ? details[key][0] : "Invalid value.";
+      var node = $('[data-error-for="' + key + '"]', postForm);
+      if (node) node.textContent = message;
+      var control = postForm.elements[key];
+      if (control && control.setAttribute) {
+        control.setAttribute("aria-invalid", "true");
+        if (!firstControl) firstControl = control;
+      }
+    });
+    if (firstControl && firstControl.focus) firstControl.focus();
+  }
+
+  function setFormLocked(locked) {
+    $$("input, select, textarea", postForm).forEach(function (control) { control.disabled = locked; });
+    postForm.querySelector('button[type="submit"]').disabled = locked;
+    postPublishBtn.hidden = locked;
+    postDeleteBtn.hidden = locked;
+  }
+
+  function fillPostForm(post) {
+    clearFieldErrors();
+    setStatus(postStatus, "", "");
+    postEmpty.hidden = true;
+    postForm.hidden = false;
+
+    var f = postForm.elements;
+    if (!post) {
+      postForm.reset();
+      fillCategories(blog.categories[0] || "");
+      f.status.value = "draft";
+      postFormTitle.textContent = "New post";
+      postFormMeta.textContent = "Nothing is published until you save it as published.";
+      postFormBadge.textContent = "new";
+      postFormBadge.className = "badge status-draft";
+      setFormLocked(false);
+      postRestoreBtn.hidden = true;
+      postViewLink.hidden = true;
+      postPublishBtn.textContent = "Publish now";
+      blog.slugTouched = false;
+      f.title.focus();
+      return;
+    }
+
+    fillCategories(post.category);
+    f.title.value = post.title || "";
+    f.slug.value = post.slug || "";
+    f.excerpt.value = post.excerpt || "";
+    f.category.value = post.category || "";
+    f.tags.value = (post.tags || []).join(", ");
+    f.author_name.value = post.author_name || "";
+    f.author_role.value = post.author_role || "";
+    f.cover_image.value = post.cover_image || "";
+    f.cover_alt.value = post.cover_alt || "";
+    f.status.value = post.status || "draft";
+    f.published_at.value = post.published_at ? String(post.published_at).slice(0, 16) : "";
+    f.body.value = post.body || "";
+
+    var trashed = Boolean(post.deleted_at);
+    setFormLocked(trashed);
+    postRestoreBtn.hidden = !trashed;
+    postViewLink.hidden = !(post.status === "published" && !trashed);
+    postViewLink.href = "../blog-post.html?slug=" + encodeURIComponent(post.slug || "");
+    postPublishBtn.textContent = post.status === "published" ? "Update published post" : "Publish now";
+    postFormTitle.textContent = post.status === "published" ? "Edit published post" : "Edit draft";
+    postFormMeta.textContent = "#" + post.id + " · updated " + formatPostDate(post.updated_at);
+    postFormBadge.textContent = trashed ? "trash" : post.status;
+    postFormBadge.className = "badge " + (trashed ? "is-trash" : "status-" + post.status);
+    blog.slugTouched = true;
+  }
+
+  function openPost(id) {
+    blog.selectedId = id;
+    renderPostList();
+    setStatus(postStatus, "", "");
+    request("post.php?id=" + encodeURIComponent(id))
+      .then(function (result) {
+        if (result.status === 401) return showLogin("Your session expired. Sign in again.");
+        if (!result.ok) {
+          setStatus(postStatus, errorMessage(result, "Could not open that post."), "error");
+          return;
+        }
+        blog.current = result.body.data.post;
+        if (result.body.data.categories) blog.categories = result.body.data.categories;
+        fillPostForm(blog.current);
+      })
+      .catch(function () { setStatus(postStatus, "Network problem while opening the post.", "error"); });
+  }
+
+  function collectPostForm() {
+    var f = postForm.elements;
+    return {
+      title: f.title.value.trim(),
+      slug: f.slug.value.trim(),
+      excerpt: f.excerpt.value.trim(),
+      category: f.category.value,
+      tags: f.tags.value.split(",").map(function (tag) { return tag.trim(); }).filter(Boolean),
+      cover_image: f.cover_image.value.trim(),
+      cover_alt: f.cover_alt.value.trim(),
+      author_name: f.author_name.value.trim(),
+      author_role: f.author_role.value.trim(),
+      body: f.body.value,
+      status: f.status.value,
+      published_at: f.published_at.value || ""
+    };
+  }
+
+  function savePost(forceStatus) {
+    clearFieldErrors();
+    if (forceStatus) postForm.elements.status.value = forceStatus;
+    var payload = collectPostForm();
+
+    var errors = {};
+    if (payload.title.length < 4) errors.title = "Title must be 4 to 200 characters.";
+    if (payload.excerpt.length < 20) errors.excerpt = "Excerpt must be 20 to 500 characters.";
+    if (payload.author_name.length < 2) errors.author_name = "Author or practice name is required.";
+    if (payload.cover_image && payload.cover_alt.length < 3) errors.cover_alt = "Describe the cover image for screen readers.";
+    if (payload.body.trim().length < 100) errors.body = "Write at least 100 characters of body copy.";
+    if (Object.keys(errors).length) {
+      showFieldErrors(errors);
+      setStatus(postStatus, errors[Object.keys(errors)[0]], "error");
+      return;
+    }
+
+    var editingId = blog.current ? blog.current.id : null;
+    var path = editingId ? "post.php?id=" + encodeURIComponent(editingId) : "posts.php";
+    var method = editingId ? "PATCH" : "POST";
+    var submitBtn = postForm.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    postPublishBtn.disabled = true;
+    setStatus(postStatus, "Saving…");
+
+    request(path, { method: method, body: payload })
+      .then(function (result) {
+        if (result.status === 401) return showLogin("Your session expired. Sign in again.");
+        if (!result.ok) {
+          var err = result.body && result.body.error;
+          if (err && err.details) showFieldErrors(err.details);
+          setStatus(postStatus, errorMessage(result, "Could not save the post."), "error");
+          return;
+        }
+        blog.current = result.body.data.post;
+        blog.selectedId = blog.current.id;
+        fillPostForm(blog.current);
+        setStatus(postStatus, blog.current.status === "published" ? "Published. It is live on the blog now." : "Draft saved.", "success");
+        loadPosts(true);
+      })
+      .catch(function () { setStatus(postStatus, "Network problem - the post was not saved.", "error"); })
+      .then(function () {
+        submitBtn.disabled = Boolean(blog.current && blog.current.deleted_at);
+        postPublishBtn.disabled = false;
+      });
+  }
+
+  postForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    savePost(null);
+  });
+
+  postPublishBtn.addEventListener("click", function () { savePost("published"); });
+
+  postDeleteBtn.addEventListener("click", function () {
+    if (!blog.current) return;
+    if (!window.confirm("Move this post to the trash? You can restore it later.")) return;
+    request("post.php?id=" + encodeURIComponent(blog.current.id), { method: "DELETE" })
+      .then(function (result) {
+        if (result.status === 401) return showLogin("Your session expired. Sign in again.");
+        if (!result.ok) {
+          setStatus(postStatus, errorMessage(result, "Could not move the post to trash."), "error");
+          return;
+        }
+        blog.current.deleted_at = result.body.data.post.deleted_at;
+        fillPostForm(blog.current);
+        setStatus(postStatus, "Moved to trash.", "success");
+        loadPosts(true);
+      })
+      .catch(function () { setStatus(postStatus, "Network problem - the post was not moved to trash.", "error"); });
+  });
+
+  postRestoreBtn.addEventListener("click", function () {
+    if (!blog.current) return;
+    request("post.php?id=" + encodeURIComponent(blog.current.id), { method: "PATCH", body: { restore: true } })
+      .then(function (result) {
+        if (result.status === 401) return showLogin("Your session expired. Sign in again.");
+        if (!result.ok) {
+          setStatus(postStatus, errorMessage(result, "Could not restore the post."), "error");
+          return;
+        }
+        blog.current = result.body.data.post;
+        fillPostForm(blog.current);
+        setStatus(postStatus, "Restored.", "success");
+        loadPosts(true);
+      })
+      .catch(function () { setStatus(postStatus, "Network problem - the post was not restored.", "error"); });
+  });
+
+  $("[data-post-new]").addEventListener("click", function () {
+    blog.selectedId = null;
+    blog.current = null;
+    renderPostList();
+    fillPostForm(null);
+  });
+
+  postForm.elements.title.addEventListener("input", function (event) {
+    if (blog.current || blog.slugTouched) return;
+    postForm.elements.slug.value = slugify(event.target.value);
+  });
+
+  postForm.elements.slug.addEventListener("input", function () {
+    blog.slugTouched = true;
   });
 
   /* ---------- boot ---------- */

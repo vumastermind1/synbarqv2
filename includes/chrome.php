@@ -16,6 +16,7 @@ function synbarq_header(): void
         'services.php' => 'Services',
         'services.php#talent-staffing' => 'Hire Talent',
         'insights.php' => 'Insights',
+        'blog.html' => 'Blog',
         'about.php' => 'About',
         'team.php' => 'Team',
         'contact.php' => 'Contact',
@@ -58,6 +59,7 @@ function synbarq_footer(): void
         <a href="services.php">Services</a>
         <a href="services.php#talent-staffing">Hire Talent</a>
         <a href="insights.php">Insights</a>
+        <a href="blog.html">Blog</a>
         <a href="about.php">About</a>
         <a href="team.php">Team</a>
         <a href="contact.php">Contact</a>
